@@ -1,0 +1,52 @@
+zhishen_motor_usb_node:
+  ros__parameters:
+    ifaces: ["can0", "can1", "can2", "can3"]
+    channels: [0, 1, 2, 3]
+    arbitration_baudrate: 1000000
+    data_baudrate:        5000000
+    sample_point:         0.75
+
+    tx_rate_hz: 500.0
+    state_publish_hz: 200.0
+    feedback_timeout_s: 0.05
+    command_watchdog_s: 0.5
+    auto_enable_on_start: false
+
+    motor_types:
+      - "p85"
+      - "p85"
+      - "p85"
+      - "w190"
+      - "p85"
+      - "p85"
+      - "p85"
+      - "w190"
+      - "p85"
+      - "p85"
+      - "p85"
+      - "w190"
+      - "p85"
+      - "p85"
+      - "p85"
+      - "w190"
+
+    motor_limit_overrides:
+      - "$(find-pkg-share zhishen_motor_usb)/config/p85_can0_id1.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/p85_can0_id2.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/p85_can0_id3.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/w190_can0_id4.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/p85_can1_id1.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/p85_can1_id2.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/p85_can1_id3.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/w190_can1_id4.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/p85_can2_id1.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/p85_can2_id2.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/p85_can2_id3.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/w190_can2_id4.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/p85_can3_id1.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/p85_can3_id2.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/p85_can3_id3.yaml"
+      - "$(find-pkg-share zhishen_motor_usb)/config/w190_can3_id4.yaml"
+
+    p85_limits_file:  "$(find-pkg-share zhishen_motor_usb)/config/p85_limits.yaml"
+    w190_limits_file: "$(find-pkg-share zhishen_motor_usb)/config/w190_limits.yaml"

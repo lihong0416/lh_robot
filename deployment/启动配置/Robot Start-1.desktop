@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Robot Start
+Comment=Start robot ROS2 nodes
+Exec=/home/orangepi/Desktop/robot_start.sh
+OnlyShowIn=XFCE;
+StartupNotify=false
+Terminal=false
+Hidden=false

@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+import os
+import sys
+import time
+from typing import List
+
+import rclpy
+from rclpy.node import Node
+from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
+from zhishen_motor_usb.msg import MotorStateArray
+
+REFRESH_HZ = 5.0  # screen refresh rate
+
+
+def clear_screen():
+    sys.stdout.write("\033[H\033[J")
+    sys.stdout.flush()
+
+
+def format_state(msg: MotorStateArray) -> str:
+    lines: List[str] = []
+    lines.append(f"Header: t={msg.header.stamp.sec}.{msg.header.stamp.nanosec:09d} frame={msg.header.frame_id}")
+    lines.append("ch id   pos(rad)    vel(rad/s)   torque(Nm)  temp(C) volt(V) status en online")
+    for m in msg.motors:
+        lines.append(
+            f"{m.channel:2d} {m.motor_id:2d} "
+            f"{m.position:10.4f} {m.velocity:12.6f} {m.torque:12.6f} "
+            f"{m.temperature:7.1f} {m.voltage:7.1f} "
+            f"{m.status_code:6d}  {str(m.enabled):2s} {str(m.online):6s}"
+        )
+    return "\n".join(lines)
+
+
+class StatePrinter(Node):
+    def __init__(self):
+        super().__init__("state_printer")
+        self._last_msg: MotorStateArray = None
+        qos = QoSProfile(
+            reliability=ReliabilityPolicy.BEST_EFFORT,
+            history=HistoryPolicy.KEEP_LAST,
+            depth=10,
+        )
+        self._sub = self.create_subscription(
+            MotorStateArray,
+            "/zhishen_motor_usb_node/state",
+            self._callback,
+            qos,
+        )
+        self._timer = self.create_timer(1.0 / REFRESH_HZ, self._print)
+
+    def _callback(self, msg: MotorStateArray):
+        self._last_msg = msg
+
+    def _print(self):
+        if self._last_msg is None:
+            return
+        clear_screen()
+        print("zhishen_motor_usb state monitor (Ctrl+C to exit)\n")
+        print(format_state(self._last_msg))
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = StatePrinter()
+    shutting_down = False
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if not shutting_down:
+            shutting_down = True
+            node.destroy_node()
+            # 如果外层已经调用过 shutdown，这里跳过避免 RCLError
+            if rclpy.ok():
+                rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,76 @@
+zhishen_motor_node:
+  ros__parameters:
+    # ----- device --------------------------------------------------------------
+    device_index: 0
+
+    # ----- per-channel settings ------------------------------------------------
+    # 4 CAN FD channels, each 1 Mbps arbitration / 5 Mbps data, BRS on.
+    channels: [0, 1, 2, 3]
+    arbitration_baudrate: 1000000
+    data_baudrate:        5000000
+    sample_point:         0.75
+
+    # TX rate per channel in Hz (single 64-byte CAN FD frame per period).
+    tx_rate_hz: 500.0
+
+    # State publish rate in Hz.
+    state_publish_hz: 200.0
+
+    # Receive timeout for "online" flag, in seconds.
+    feedback_timeout_s: 0.05
+
+    # ----- motor layout --------------------------------------------------------
+    # Each channel hosts 4 motors at IDs 1..4.
+    # motor_types[i*4 + j] is the type of motor j+1 on channel i.
+    # Allowed values: "p85", "w190", "none".
+    motor_types:
+      - "p85"
+      - "p85"
+      - "p85"
+      - "w190"
+      - "p85"
+      - "p85"
+      - "p85"
+      - "w190"
+      - "p85"
+      - "p85"
+      - "p85"
+      - "w190"
+      - "p85"
+      - "p85"
+      - "p85"
+      - "w190"
+
+    # Per-motor limit override files (optional)，与 motor_types 同序，共 16 项。
+    # 如需翻转坐标系，在对应 override 文件里填写 signs.position/velocity/torque = -1.0。
+    # 为空字符串时使用默认 p85_limits / w190_limits。
+    motor_limit_overrides:
+      - "$(find-pkg-share zhishen_motor)/config/p85_can0_id1.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/p85_can0_id2.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/p85_can0_id3.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/w190_can0_id4.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/p85_can1_id1.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/p85_can1_id2.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/p85_can1_id3.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/w190_can1_id4.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/p85_can2_id1.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/p85_can2_id2.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/p85_can2_id3.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/w190_can2_id4.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/p85_can3_id1.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/p85_can3_id2.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/p85_can3_id3.yaml"
+      - "$(find-pkg-share zhishen_motor)/config/w190_can3_id4.yaml"
+
+    # ----- limit / range files (loaded by the node, not by ROS param) ---------
+    p85_limits_file:  "$(find-pkg-share zhishen_motor)/config/p85_limits.yaml"
+    w190_limits_file: "$(find-pkg-share zhishen_motor)/config/w190_limits.yaml"
+
+    # ----- behaviour -----------------------------------------------------------
+    # If true, on startup the manager will auto-send ENABLE to every configured
+    # motor and switch to RUN (zero command) once feedback reports enabled=1.
+    auto_enable_on_start: false
+
+    # Watchdog: if no MotorCommand topic update is received for this many
+    # seconds, fall back to RUN(0,0,0,0,0) to keep motors enabled but idle.
+    command_watchdog_s: 1.0

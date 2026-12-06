@@ -1,0 +1,30 @@
+# Per-motor limits for CAN0 ID1 (P85)
+# Copy of default p85_limits; adjust as needed per motor.
+ranges:
+  position_min: -12.5
+  position_max:  12.5
+  velocity_min: -65.0
+  velocity_max:  65.0
+  kp_min:        0.0
+  kp_max:        500.0
+  kd_min:        0.0
+  kd_max:        50.0
+  torque_min:   -200.0
+  torque_max:    200.0
+
+limits:
+  position_min: -0.69
+  position_max:  0.69
+  velocity_max:  20.0
+  kp_max:        100.0
+  kd_max:        5.0
+  torque_max:    5.0
+
+# Optional position offset (rad) to align motor zero with model zero.
+position_offset: 0.123
+
+# Optional axis signs to align motor frame with robot frame (set to -1.0 if需要翻转)
+signs:
+  position: -1.0
+  velocity: -1.0
+  torque:   -1.0

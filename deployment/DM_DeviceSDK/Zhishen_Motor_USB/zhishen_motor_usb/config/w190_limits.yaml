@@ -1,0 +1,30 @@
+# W190 wheel-hub motor ranges. Adjust to match the W190 protocol manual.
+ranges:
+  position_min: -12.5
+  position_max:  12.5
+  velocity_min: -150.0
+  velocity_max:  150.0
+  kp_min:        0.0
+  kp_max:        500.0
+  kd_min:        0.0
+  kd_max:        5.0
+  torque_min:   -50.0
+  torque_max:    50.0
+
+# Hard safety limits applied BEFORE encoding. W190 is typically used in
+# velocity / torque control, so position is rarely commanded.
+limits:
+  position_min: -1000.0
+  position_max:  1000.0
+  velocity_max:  30.0
+  kp_max:        50.0
+  # Allow watchdog KD=0.2 and Main KD=0.125; reject larger requested damping.
+  # The firmware encoding range above stays [0, 5], not [0, 50].
+  kd_max:        0.2
+  torque_max:    15.0
+
+# Axis signs to align motor frame with robot frame (set to -1.0 to flip)
+signs:
+  position: 1.0
+  velocity: 1.0
+  torque:   1.0

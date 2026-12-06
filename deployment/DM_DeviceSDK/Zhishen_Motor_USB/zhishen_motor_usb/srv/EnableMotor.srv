@@ -1,0 +1,6 @@
+# channel == 255 OR motor_id == 255 means "all"
+uint8 channel
+uint8 motor_id
+---
+bool success
+string message

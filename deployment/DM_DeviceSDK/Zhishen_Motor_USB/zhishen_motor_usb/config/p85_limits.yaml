@@ -1,0 +1,31 @@
+# P85MAX-S protocol ranges (uint16 mapping, from manual). DO NOT change unless
+# you understand the wire protocol.
+ranges:
+  position_min: -12.5
+  position_max:  12.5
+  velocity_min: -65.0
+  velocity_max:  65.0
+  kp_min:        0.0
+  kp_max:        500.0
+  kd_min:        0.0
+  kd_max:        50.0
+  torque_min:   -200.0
+  torque_max:    200.0
+
+# Hard safety limits applied BEFORE encoding. Tighten these for your robot.
+limits:
+  position_min: -3.1416
+  position_max:  3.1416
+  velocity_max:  20.0
+  kp_max:        100.0
+  kd_max:        5.0
+  torque_max:    8.0
+
+# Optional position offset (rad) to align motor zero with model zero.
+position_offset: 0.0
+
+# Axis signs to align motor frame with robot frame (set to -1.0 to flip)
+signs:
+  position: 1.0
+  velocity: 1.0
+  torque:   1.0

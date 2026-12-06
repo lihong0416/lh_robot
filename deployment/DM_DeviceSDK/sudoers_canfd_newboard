@@ -1,0 +1,13 @@
+# HY new board: only configure the four robot CAN interfaces; no wildcards.
+orangepi ALL=(root) NOPASSWD: /usr/sbin/ip link set can0 down
+orangepi ALL=(root) NOPASSWD: /usr/sbin/ip link set can0 type can bitrate 1000000 dbitrate 5000000 fd on sample-point 0.75
+orangepi ALL=(root) NOPASSWD: /usr/sbin/ip link set can0 up
+orangepi ALL=(root) NOPASSWD: /usr/sbin/ip link set can1 down
+orangepi ALL=(root) NOPASSWD: /usr/sbin/ip link set can1 type can bitrate 1000000 dbitrate 5000000 fd on sample-point 0.75
+orangepi ALL=(root) NOPASSWD: /usr/sbin/ip link set can1 up
+orangepi ALL=(root) NOPASSWD: /usr/sbin/ip link set can2 down
+orangepi ALL=(root) NOPASSWD: /usr/sbin/ip link set can2 type can bitrate 1000000 dbitrate 5000000 fd on sample-point 0.75
+orangepi ALL=(root) NOPASSWD: /usr/sbin/ip link set can2 up
+orangepi ALL=(root) NOPASSWD: /usr/sbin/ip link set can3 down
+orangepi ALL=(root) NOPASSWD: /usr/sbin/ip link set can3 type can bitrate 1000000 dbitrate 5000000 fd on sample-point 0.75
+orangepi ALL=(root) NOPASSWD: /usr/sbin/ip link set can3 up
